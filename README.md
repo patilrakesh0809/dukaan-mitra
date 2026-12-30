@@ -1,218 +1,137 @@
-\# Dukaan Mitra — Bakery \& Cafe Inventory \& Sales
+# 🧁 Dukaan Mitra
+
+A simple, offline-first inventory and sales manager built for small bakeries and cafes. Runs entirely in the browser — no backend, no accounts, no data leaves the device.
+
+---
+
+## About
+
+Dukaan Mitra is a single-page web app that helps a small shopkeeper track ingredients, menu items, recipes, sales, wastage and daily closing — all from a phone or tablet. It is designed to be fast to use during a rush, works without internet, and stays out of the way.
+
+The app is built as a **Progressive Web App** so it can be installed on a home screen and used offline.
 
+---
 
+## Features
 
-A single-page, offline-first shop manager for small bakeries and cafes.
+### Billing
+- One-screen point of sale with product search and category filters
+- Cash / UPI / Card payment selection
+- Discounts and optional customer phone number
+- Auto-generated bill numbers (`YYYYMMDD-NNN`)
+- WhatsApp bill sharing with one tap
+- Stock warning before completing a sale
 
-Billing, ingredient/recipe inventory, expiry \& wastage, daily closing,
+### Menu & recipes
+- Add menu items with price and category
+- Map each item to its ingredients (recipe) — e.g. 1 Veg Sandwich = 2 bread slices + 1 cheese slice + 5g butter + 1 packaging
+- Selling an item automatically deducts ingredients from stock
+- Items without a recipe are flagged
+
+### Ingredient stock
+- Track ingredients with unit, cost, and low-stock level
+- Batch-based stock with expiry dates
+- FEFO (first-expiry-first-out) deduction when selling
+- Expiring-soon alerts on the dashboard
+- Purchase entry with supplier, cost, expiry and date
+- Recent purchases list
 
-best-seller reports, WhatsApp bills, PIN lock and backup/restore — all in
+### Wastage
+- Record expired, damaged, leftover or failed-batch items
+- Cost of wastage tracked automatically
+- Delete a wastage entry to restore the stock
 
-a browser. No backend, no accounts, no data leaves the device.
+### Daily closing
+- Sales totals by payment method (Cash / UPI / Card)
+- COGS, wastage cost, estimated profit
+- Cash reconciliation — enter counted drawer cash, see the difference
+- Bill history with resend / edit / void actions
+- Date range filters: today, yesterday, last 7 days, last 30 days
 
+### Best Sellers
+- Ranked list of items by quantity, revenue, or profit
+- Period filters: today, last 7 days, last 30 days, all time
+- Summary cards — total items sold, unique items, revenue, profit
+- Relative bars for each item
 
+### Bill management
+- Void a bill — restores ingredients and excludes it from reports
+- Edit a bill — voids the original and creates a corrected one
+- Resend any bill on WhatsApp
 
-\## Features
+### Security
+- Optional 4-digit PIN lock
+- Recovery code generated when a PIN is set
+- "Forgot PIN?" flow — unlock with recovery code, or reset all data
+- Recovery code can be viewed, copied or regenerated
 
+### Backup & data
+- Export full backup as JSON
+- Export sales as CSV
+- Restore from a backup file
+- Backup reminder banner if never backed up or if the last backup is 3+ days old
 
+### Offline & install
+- Works offline once loaded (service worker caches the app shell)
+- Installable on home screen (Chrome / Edge / Android; Safari via "Add to Home Screen")
 
-\- 🧾 \*\*Billing\*\* — one-screen POS with Cash / UPI / Card, discounts, optional customer phone for WhatsApp
+---
 
-\- 🍰 \*\*Menu with recipes\*\* — each menu item maps to ingredients (e.g. 1 Veg Sandwich = 2 bread + 1 cheese + 5g butter + 1 packaging)
+## Tech stack
 
-\- 📦 \*\*Ingredient stock\*\* — FEFO batch tracking with expiry dates, low-stock alerts, purchase entry
+- **HTML, CSS, JavaScript** — no frameworks, no build step
+- **localStorage** — all data stored on the device
+- **Service Worker** — offline caching
+- **Web App Manifest** — installable PWA
+- **WhatsApp click-to-chat** (`wa.me`) — bill sharing
 
-\- 🗑️ \*\*Wastage\*\* — record expired / damaged / leftover items with cost, delete to undo
+---
 
-\- 📊 \*\*Closing\*\* — cash / UPI / card totals, COGS, wastage, estimated profit, cash reconciliation, day bills
+## Project structure
+dukaan-mitra/
+├── index.html # The entire app — HTML, CSS and JS
+├── manifest.json # PWA metadata
+├── sw.js # Service worker for offline caching
+├── icon.svg # App icon
+├── netlify.toml # Static-site config
+├── README.md # This file
+├── LICENSE # MIT license
+└── .gitignore
 
-\- 🏆 \*\*Best Sellers\*\* — ranked items by quantity, revenue, or profit; today / week / month / all-time
+---
 
-\- 📱 \*\*WhatsApp bills\*\* — one-tap pre-filled bill message, resend from history
+## Running locally
 
-\- 🚫 \*\*Void / Edit\*\* — void a bill (restores ingredients), edit a bill (voids original, re-deducts on save)
+Open `index.html` in any modern browser. That's it — no server or build required.
 
-\- 💾 \*\*Backup / Restore\*\* — export JSON, export sales CSV, restore from file, backup reminder banner
+To test the offline/PWA behaviour, serve the folder over `http://localhost` (any static file server works) and open it in Chrome or Edge.
 
-\- 🔒 \*\*PIN lock\*\* — 4-digit PIN, recovery code for "Forgot PIN?", destructive reset fallback
+---
 
-\- 📴 \*\*Offline PWA\*\* — service worker caches the app shell; installable on home screen
+## Data & privacy
 
+- All data is stored in **`localStorage`** on the device where the app is opened.
+- **Nothing is sent to any server.** No analytics, no tracking, no accounts.
+- Data is **per device and per browser** — opening the app on another device shows an empty app, and there is no sync between devices.
+- Clearing browser site data, resetting the device, or changing the domain **will make the app look empty** — the only protection is exporting a backup regularly.
+- The backup reminder banner on the Billing tab is there to help with this.
+- Use **one tab at a time** on a device; two tabs open at once can overwrite each other's changes.
 
+---
 
-\## Files
+## Known limitations
 
+- **Single device, single user** — no cloud sync, no multi-user support, no staff logins
+- **No customer records** — phone number is per-bill only, no khata / credit tracking
+- **No barcode scanning** — items are selected from a grid or searched by name
+- **No receipt printer** — bills are shared via WhatsApp only
+- **PIN lock is client-side** — it keeps casual hands off the phone, but is not real security
+- **No GST / tax** — suitable for small shops, not for tax-registered businesses
+- **PIN recovery depends on the recovery code** — if both PIN and recovery code are lost, only a full data wipe can unlock the app
+- **Storage is limited** by `localStorage` (~5 MB per origin) — enough for years of one shop's data, but export backups periodically
 
+---
 
-| File | Purpose |
+## License
 
-|---|---|
-
-| `index.html` | The entire app — HTML, CSS, JS in one file |
-
-| `manifest.json` | PWA metadata for install |
-
-| `sw.js` | Service worker — offline cache |
-
-| `icon.svg` | App icon |
-
-| `netlify.toml` | Netlify publish config |
-
-| `README.md` | This file |
-
-| `LICENSE` | MIT license |
-
-
-
-\## Deploy
-
-
-
-\### Netlify Drop (fastest)
-
-1\. Drag the repo folder onto https://app.netlify.com/drop
-
-2\. Done — you get a public HTTPS URL
-
-
-
-\### Connect GitHub → Netlify
-
-1\. Push this repo to GitHub
-
-2\. Netlify → Add new site → Import from Git → select the repo
-
-3\. Build command: \*(leave blank)\*
-
-4\. Publish directory: `/`
-
-5\. Deploy
-
-
-
-\### GitHub Pages (alternative)
-
-Settings → Pages → Source: `main` branch, `/` folder → Save.
-
-The site will be live at `https://<username>.github.io/<repo>/`.
-
-
-
-> Note: paths in `manifest.json` and `sw.js` use leading slashes (`/`), which
-
-> works for a custom domain or Netlify root. On a GitHub Pages \*project\*
-
-> site (`user.github.io/repo/`), you'll need to change those to relative
-
-> paths (`./`). Easiest fix is to deploy on Netlify or use a custom domain.
-
-
-
-\## First-time setup
-
-
-
-1\. Open the site
-
-2\. Backup tab → \*\*Load Demo Data\*\* to see a working example
-
-3\. Replace demo data with your real ingredients and menu items
-
-4\. Set your shop name (appears on WhatsApp bills)
-
-5\. Set a PIN — the app shows a \*\*recovery code\*\*. Save it somewhere safe.
-
-6\. Install to home screen (Chrome menu → "Install app")
-
-
-
-\## Forgot PIN?
-
-
-
-\- Lock screen → \*\*Forgot PIN?\*\*
-
-\- \*\*Option 1\*\*: enter the recovery code shown when you set the PIN → set a new PIN
-
-\- \*\*Option 2\*\*: delete all data and start fresh (only if you have no recovery code)
-
-\- Recovery code can be viewed/copied/regenerated in \*\*Backup → PIN Lock\*\*
-
-
-
-\## Updating the app after a deploy
-
-
-
-When you change `index.html` or any other asset:
-
-1\. Bump `CACHE` in `sw.js` (e.g. `'dukaan-v2'` → `'dukaan-v3'`)
-
-2\. Redeploy
-
-3\. Installed phones will pick up the new version after two reloads
-
-
-
-If you forget to bump `CACHE`, installed devices keep serving the old cached
-
-version.
-
-
-
-\## Data
-
-
-
-All data lives in `localStorage` on the device. Nothing is sent anywhere.
-
-That means:
-
-
-
-\- One device = one shop's data
-
-\- Different browser or device = empty app (no sync)
-
-\- Clearing site data = data gone (backup reminder banner protects against this)
-
-\- Changing domain (e.g. adding a custom domain) = app looks empty until you import a backup
-
-\- If you use two browser tabs on the same device, \*\*use one tab only\*\* — saves
-
-&#x20; from a stale tab can overwrite newer changes from the other tab
-
-
-
-Export a backup regularly. The amber banner on the Billing tab reminds you.
-
-
-
-\## Known limitations
-
-
-
-\- \*\*Single device, single user\*\* — no cloud sync, no multi-user, no staff logins
-
-\- \*\*No customer records\*\* — phone is per-bill only, no khata
-
-\- \*\*No barcode scanning\*\* — search by name only
-
-\- \*\*No receipt printer\*\* — WhatsApp only
-
-\- \*\*PIN is client-side\*\* — not real security, just keeps hands off the phone
-
-\- \*\*No GST/tax\*\* — fine for small shops, not for registered ones
-
-\- \*\*PIN recovery\*\* — depends on the recovery code being saved. If you lose both
-
-&#x20; the PIN and the recovery code, only a full data wipe can unlock the app.
-
-
-
-\## License
-
-
-
-MIT — see `LICENSE`.
-
+MIT — see [LICENSE](LICENSE).
